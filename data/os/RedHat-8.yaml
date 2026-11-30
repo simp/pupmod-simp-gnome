@@ -4,3 +4,11 @@ gnome::packages:
   gnome-session-wayland-session: ~
   gnome-session-xsession: ~
   gnome-terminal: ~
+  yelp: ~
+
+gnome::dconf_hash:
+  simp_gnome:
+    org/gnome/settings-daemon/plugins/media-keys:
+      # The key is a string (not a string array) on EL8
+      logout:
+        value: "''"

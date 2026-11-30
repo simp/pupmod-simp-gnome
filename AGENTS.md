@@ -10,12 +10,11 @@ installs a curated list of GNOME packages, then (when `gnome::configure` is
 true) applies system-wide `dconf` settings — via the `simp/dconf` module — that
 lock down media auto-mounting/auto-run, disable the Ctrl-Alt-Del logout binding
 and the physical power-button action, enforce a 15-minute idle screen lock, and
-enable the screensaver lock; it also installs a set of `polkit` authorization
-policies (via `simp/polkit`) allowing any user to shut down or restart the
-system (`manifests/init.pp`, `manifests/config.pp`, `data/common.yaml`).
+enable the screensaver lock (`manifests/init.pp`, `manifests/config.pp`,
+`data/common.yaml`).
 
 The module does not force a state beyond installing packages and writing dconf
-/polkit configuration; all of the actual hardening values are data-driven and
+configuration; all of the actual hardening values are data-driven and
 live in `data/common.yaml` (overridable through Hiera deep merge).
 
 ### Business logic
@@ -28,7 +27,7 @@ The module has one public class and one private class; there are no defines.
   and optionally delegates configuration. Parameters (`init.pp`, all but
   the last are `default`-less and supplied from module data):
   - `$configure` (`Boolean`, **no default**) — master switch for applying the
-    dconf/polkit configuration; from `data/common.yaml` (`true`).
+    dconfconfiguration; from `data/common.yaml` (`true`).
   - `$dconf_hash` (`Hash[String[1], Dconf::SettingsHash]`, **no default**) — the
     nested dconf settings tree, keyed by profile name; from `data/common.yaml`.
   - `$dconf_profile_hierarchy` (`Dconf::DBSettings`, **no default**) — the dconf
@@ -57,11 +56,6 @@ The module has one public class and one private class; there are no defines.
     `dconf::settings { "GNOME dconf settings: ${profile_name}" }` per profile
     with `profile => $profile_name, settings_hash => $settings`
     (`config.pp`).
-  - `polkit::authorization::basic_policy { ... }` (`config.pp`) — a default
-    of `ensure => 'present', priority => 10, result => 'yes'`, then two policies:
-    "Allow anyone to shutdown system"
-    (`org.freedesktop.consolekit.system.stop`) and "Allow anyone to restart
-    system" (`org.freedesktop.consolekit.system.restart`).
 
 ### Gotchas / non-obvious details
 
@@ -73,9 +67,10 @@ The module has one public class and one private class; there are no defines.
   are declared as **deep-merge** with `knockout_prefix: '--'` in
   `data/common.yaml`, so Hiera layers merge into (and can remove keys from)
   the defaults rather than replacing them wholesale.
-- **The polkit policies weaken security by design**: they allow *any* user to
-  shut down or restart the machine (`config.pp`). This is intentional for
-  a desktop but worth flagging.
+- **`logout` and `yelp` differ by release.** `data/common.yaml` describes EL10:
+  `logout` is a string array (`"['']"`) and `yelp` is not installed (EL10 only
+  has it in EPEL). `data/os/RedHat-8.yaml` overrides `logout` with the string
+  `"''"` and `RedHat-8.yaml`/`RedHat-9.yaml` add `yelp`.
 - **`gnome::config` is a no-op unless `$configure` is true** (`init.pp`);
   with `gnome::configure: false` the module only installs packages.
 - **The `dconf_hash` profile keys must match `dconf_profile_hierarchy`** — the

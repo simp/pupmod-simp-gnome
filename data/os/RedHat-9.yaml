@@ -4,3 +4,4 @@ gnome::packages:
   gnome-session-wayland-session: ~
   gnome-session-xsession: ~
   gnome-terminal: ~
+  yelp: ~

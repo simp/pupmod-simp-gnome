@@ -15,17 +15,4 @@ class gnome::config {
       settings_hash => $settings
     }
   }
-
-  polkit::authorization::basic_policy {
-    default:
-      ensure   => 'present',
-      priority => 10,
-      result   => 'yes';
-
-    'Allow anyone to shutdown system':
-      action_id => 'org.freedesktop.consolekit.system.stop';
-
-    'Allow anyone to restart system':
-      action_id => 'org.freedesktop.consolekit.system.restart';
-  }
 }

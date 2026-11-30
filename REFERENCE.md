@@ -49,7 +49,7 @@ dconf settings specific to Gnome 3
 @see data/common.yaml
 @see https://wiki.gnome.org/Projects/dconf/SystemAdministrators
 
-Default value: `{ 'simp_gnome' => { 'org/gnome/desktop/media-handling' => { 'automount' => { 'value' => false }, 'automount-open' => { 'value' => false }, 'autorun-never' => { 'value' => true } }, 'org/gnome/settings-daemon/plugins/media-keys' => { 'logout' => { 'value' => '''' } }, 'org/gnome/settings-daemon/plugins/power' => { 'active' => { 'value' => false } }, 'org/gnome/desktop/session' => { 'idle-delay' => { 'value' => 'uint32 900' } }, 'org/gnome/desktop/lockdown' => { 'disable-lock-screen' => { 'value' => false }, 'disable-show-password' => { 'value' => true } }, 'org/gnome/desktop/screensaver' => { 'idle-activation-enabled' => { 'value' => true }, 'lock-enabled' => { 'value' => true }, 'lock-delay' => { 'value' => 'uint32 0' } } } }`
+Default value: `{ 'simp_gnome' => { 'org/gnome/desktop/media-handling' => { 'automount' => { 'value' => false }, 'automount-open' => { 'value' => false }, 'autorun-never' => { 'value' => true } }, 'org/gnome/settings-daemon/plugins/media-keys' => { 'logout' => { 'value' => '['']' } }, 'org/gnome/settings-daemon/plugins/power' => { 'power-button-action' => { 'value' => ''nothing'' } }, 'org/gnome/desktop/session' => { 'idle-delay' => { 'value' => 'uint32 900' } }, 'org/gnome/desktop/lockdown' => { 'disable-lock-screen' => { 'value' => false }, 'disable-show-password' => { 'value' => true } }, 'org/gnome/desktop/screensaver' => { 'idle-activation-enabled' => { 'value' => true }, 'lock-enabled' => { 'value' => true }, 'lock-delay' => { 'value' => 'uint32 0' } } } }`
 
 ##### <a name="-gnome--dconf_profile_hierarchy"></a>`dconf_profile_hierarchy`
 
@@ -77,7 +77,7 @@ A Hash of packages to be installed
 
 @see data/common.yaml
 
-Default value: `{ 'at-spi2-atk' => undef, 'dconf' => undef, 'gnome-desktop3' => undef, 'gnome-session' => undef, 'gnome-settings-daemon' => undef, 'gnome-user-docs' => undef, 'nautilus' => undef, 'orca' => undef, 'yelp' => undef }`
+Default value: `{ 'at-spi2-atk' => undef, 'dconf' => undef, 'gnome-desktop3' => undef, 'gnome-session' => undef, 'gnome-settings-daemon' => undef, 'gnome-user-docs' => undef, 'nautilus' => undef, 'orca' => undef }`
 
 ##### <a name="-gnome--package_ensure"></a>`package_ensure`
 

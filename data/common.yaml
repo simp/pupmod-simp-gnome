@@ -20,7 +20,6 @@ gnome::packages:
   gnome-user-docs: ~
   nautilus: ~
   orca: ~
-  yelp: ~
 
 gnome::dconf_profile_hierarchy:
   simp_gnome:
@@ -43,13 +42,14 @@ gnome::dconf_hash:
         value: true
     org/gnome/settings-daemon/plugins/media-keys:
       # Ensures ctr-alt-del is not used for logout
-      # Setting this to just quotes causes the key sequence to be ignored
+      # The key is a string array on EL9 and later; EL8 overrides this.
+      # An array holding one empty string causes the key sequence to be ignored
       logout:
-        value: "''"
+        value: "['']"
     org/gnome/settings-daemon/plugins/power:
       # Ensure GNOME does not react to the physical machines power buttons
-      active:
-        value: false
+      power-button-action:
+        value: "'nothing'"
     org/gnome/desktop/session:
       # Set the idle time to 15 minutes
       idle-delay:

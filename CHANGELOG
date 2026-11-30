@@ -1,3 +1,12 @@
+* Mon Nov 30 2026 Hazel Caballero <hazel@sicura.us> - 10.1.1
+- Set `logout` to an array holding an empty string on EL9 and later; the string
+  value was ignored there, so Ctrl-Alt-Del still logged out
+- Replace the nonexistent `power/active` setting with `power-button-action`
+  set to `nothing`
+- Stop installing the polkit rules for the ConsoleKit actions, which no longer
+  exist
+- Stop installing `yelp` on EL10, where it is only available from EPEL
+
 * Thu Oct 08 2026 Steven Pritchard <steve@sicura.us> - 10.1.0
 - Add support for OpenVox 9
 - Update metadata.json dependency ranges from the Forge
