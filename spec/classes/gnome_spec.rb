@@ -8,7 +8,6 @@ packages_common = [
   'gnome-user-docs',
   'nautilus',
   'orca',
-  'yelp',
 ]
 
 # EL10 dropped the X11 session and gnome-terminal in favor of the Wayland
@@ -77,8 +76,14 @@ describe 'gnome' do
         # rubocop:enable RSpec/RepeatedExample
 
         # gnome::config
-        it { is_expected.to create_polkit__authorization__basic_policy('Allow anyone to shutdown system') }
-        it { is_expected.to create_polkit__authorization__basic_policy('Allow anyone to restart system') }
+        it { is_expected.not_to contain_polkit__authorization__basic_policy('Allow anyone to shutdown system') }
+        it { is_expected.not_to contain_polkit__authorization__basic_policy('Allow anyone to restart system') }
+
+        if ['8', '9'].include?(os_facts[:os][:release][:major])
+          it { is_expected.to contain_package('yelp') }
+        else
+          it { is_expected.not_to contain_package('yelp') }
+        end
 
         # data structure driven
         it {
@@ -92,10 +97,10 @@ describe 'gnome' do
                 'autorun-never' => { 'value' => true },
               },
               'org/gnome/settings-daemon/plugins/media-keys' => {
-                'logout' => { 'value' => "''" },
+                'logout' => { 'value' => (os_facts[:os][:release][:major] == '8') ? "''" : "['']" },
               },
               'org/gnome/settings-daemon/plugins/power' => {
-                'active' => { 'value' => false },
+                'power-button-action' => { 'value' => "'nothing'" },
               },
               'org/gnome/desktop/session' => {
                 'idle-delay' => { 'value' => 'uint32 900' },
