@@ -47,7 +47,8 @@ gnome::dconf_hash:
       logout:
         value: "['']"
     org/gnome/settings-daemon/plugins/power:
-      # Ensure GNOME does not react to the physical machines power buttons
+      # Ensure GNOME does not react to the physical machines power buttons.
+      # This applies inside user sessions only, not at the GDM login screen.
       power-button-action:
         value: "'nothing'"
     org/gnome/desktop/session:

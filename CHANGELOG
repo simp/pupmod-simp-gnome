@@ -2,9 +2,11 @@
 - Set `logout` to an array holding an empty string on EL9 and later; the string
   value was ignored there, so Ctrl-Alt-Del still logged out
 - Replace the nonexistent `power/active` setting with `power-button-action`
-  set to `nothing`
+  set to `nothing`. The old `active=false` line is left in the dconf keyfile
+  and has no effect
 - Stop installing the polkit rules for the ConsoleKit actions, which no longer
-  exist
+  exist. Existing `10-allow_anyone_to_{shutdown,restart}_system.rules` files
+  are left in place; they match no action and can be deleted
 - Stop installing `yelp` on EL10, where it is only available from EPEL
 
 * Thu Oct 08 2026 Steven Pritchard <steve@sicura.us> - 10.1.0

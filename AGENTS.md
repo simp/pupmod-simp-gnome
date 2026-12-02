@@ -27,7 +27,7 @@ The module has one public class and one private class; there are no defines.
   and optionally delegates configuration. Parameters (`init.pp`, all but
   the last are `default`-less and supplied from module data):
   - `$configure` (`Boolean`, **no default**) — master switch for applying the
-    dconfconfiguration; from `data/common.yaml` (`true`).
+    dconf configuration; from `data/common.yaml` (`true`).
   - `$dconf_hash` (`Hash[String[1], Dconf::SettingsHash]`, **no default**) — the
     nested dconf settings tree, keyed by profile name; from `data/common.yaml`.
   - `$dconf_profile_hierarchy` (`Dconf::DBSettings`, **no default**) — the dconf
@@ -106,8 +106,8 @@ Module dependencies (from `metadata.json`):
 - `simp/dconf` `>= 0.0.1 < 1.0.0` (provides the `dconf::profile` /
   `dconf::settings` defines and the `Dconf::SettingsHash` / `Dconf::DBSettings`
   data types)
-- `simp/polkit` `>= 6.1.0 < 7.0.0` (provides
-  `polkit::authorization::basic_policy`)
+- `simp/polkit` `>= 6.1.0 < 7.0.0` (no longer used by the manifests; kept in
+  `metadata.json` so consumers' dependency resolution does not change)
 - `simp/simplib` `>= 4.9.0 < 5.0.0` (provides `simplib::lookup`,
   `simplib::install`, `simplib::assert_metadata`, and the
   `Simplib::PackageEnsure` type)
@@ -117,7 +117,7 @@ Optional dependencies: none (`metadata.json` has no `simp.optional_dependencies`
 
 Fixture-only dependencies (from `.fixtures.yml`, present for test compilation,
 not runtime deps): `concat`, `inifile`, `simp_options` (plus the runtime deps
-`dconf`, `polkit`, `simplib`, `stdlib` are also checked out as fixtures).
+`dconf`, `simplib`, `stdlib` are also checked out as fixtures).
 
 Runtime requirement (from `metadata.json` `requirements`): `puppet
 >= 7.0.0 < 9.0.0`. (SIMP is migrating Puppet → OpenVox; when
@@ -131,7 +131,7 @@ OracleLinux 7/8/9; Rocky 8/9; AlmaLinux 8/9.
 - `manifests/init.pp` — the public `gnome` class (package install + optional
   configure delegation).
 - `manifests/config.pp` — the private `gnome::config` class (dconf profile,
-  dconf settings, polkit policies).
+  dconf settings).
 - `data/common.yaml` — module defaults: `gnome::configure`, the package list,
   the dconf profile hierarchy, the full dconf hardening hash, and the deep-merge
   `lookup_options`.
